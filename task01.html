@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Example</title>
+</head>
+<body>
+
+    <h2>Simple Event Example</h2>
+
+    
+    <form id="myForm">
+        <input type="text" id="myInput" placeholder="Type something">
+        <button type="submit">Submit</button>
+    </form>
+
+    <p>Typing Output: <span id="typingOutput"></span></p>
+
+    <button id="myButton">Click Me</button>
+
+    <script>
+      let input = document.getElementById("myInput");
+      let output = document.getElementById("typingOutput");
+
+       input.addEventListener("input", function() {
+            output.textContent = input.value;
+        });
+
+        let form = document.getElementById("myForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); 
+            alert("Form submitted! Value: " + input.value);
+        });
+
+    let button = document.getElementById("myButton");
+
+        button.addEventListener("click", function() {
+            alert("Button clicked!");
+        });
+    </script>
+
+</body>
+</html>
